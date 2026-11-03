@@ -108,7 +108,7 @@ create table core.[RefreshToken]
     Id int not null identity(1,1)
 
     -- data
-    ,Token nvarchar(MAX)
+    ,Token nvarchar(100)
     ,Expires DATETIMEOFFSET
     ,Revoked bit not null default(1)
     ,UserName nvarchar(128)

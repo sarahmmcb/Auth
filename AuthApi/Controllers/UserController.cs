@@ -5,7 +5,6 @@ using AuthApi.Logging;
 using AuthApi.Logic;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
-using System.Net;
 
 namespace AuthApi.Controllers
 {
@@ -74,13 +73,13 @@ namespace AuthApi.Controllers
         }
 
         // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
-        [HttpPost]
+        [HttpPost("register")]
         [AllowAnonymous]
         public async Task<IActionResult> Register(CreateUserRequest user, CancellationToken token)
         {
             if (ModelState.IsValid)
             {
-                var newUserId = 0;
+                int newUserId;
                 try
                 {
                    newUserId = await _userService.RegisterUser(user, token).ConfigureAwait(false);
