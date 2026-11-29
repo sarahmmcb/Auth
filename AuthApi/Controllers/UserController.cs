@@ -86,8 +86,8 @@ namespace AuthApi.Controllers
                 }
                 catch (ApplicationException ex)
                 {
-                    AuthLogger.LogError<UserController>($"Application Exception on register for username {user.Username}: {ex.Message}");
-                    return Problem(ex.Message);
+                    AuthLogger.LogError<UserController>($"Returning Bad Request for register for username {user.Username}: {ex.Message}");
+                    return BadRequest(ex.Message);
                 }
 
                 return Ok(newUserId);

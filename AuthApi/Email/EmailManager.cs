@@ -1,4 +1,5 @@
 ﻿using AuthApi.Models;
+using MailKit;
 using MailKit.Net.Smtp;
 using Microsoft.Extensions.Options;
 using MimeKit;
