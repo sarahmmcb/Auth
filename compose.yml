@@ -3,13 +3,13 @@
     image: mcr.microsoft.com/mssql/server:2025-latest
     environment:
       ACCEPT_EULA: "Y"
-      MSSQL_SA_PASSWORD: "7Qt*_~kMMHB6"
+      MSSQL_SA_PASSWORD: ${MSSQL_SA_PASSWORD}
     ports:
       - "1433:1433"
     volumes:
       - sqlserver_data:/var/opt/mssql
     healthcheck:
-      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -U sa -P 7Qt*_~kMMHB6 -Q 'SELECT 1' -C || exit 1"]
+      test: ["CMD-SHELL", "/opt/mssql-tools18/bin/sqlcmd -U sa -P $$MSSQL_SA_PASSWORD -Q 'SELECT 1' -C || exit 1"]
       interval: 10s
       timeout: 5s
       retries: 5
@@ -19,7 +19,7 @@
       context: .
       dockerfile: Auth.DbUp/Dockerfile
     environment:
-      ConnectionString: "Server=sqlserver;User Id=sa;Password=7Qt*_~kMMHB6;Database=CASCETracker;Encrypt=False;"
+      ConnectionString: ${ADMIN_CONNECTION_STRING}
     depends_on:
       sqlserver:
         condition: service_healthy
@@ -32,12 +32,12 @@
       - "5000:5000"
       - "44370:5001"
     environment:
-      ConnectionStrings__Default: "Server=sqlserver;User Id=AUTHAPI_LOGIN;Password=PeaceSuburb@502;Database=CASCETracker;Encrypt=False;"
+      ConnectionStrings__Docker: ${AUTHAPI_CONNECTION_STRING}
       ASPNETCORE_ENVIRONMENT: Development
       ASPNETCORE_HTTP_PORTS: "5000"
       ASPNETCORE_HTTPS_PORTS: "5001"
-      ASPNETCORE_Kestrel__Certificates__Default__Path: cert.pfx
-      ASPNETCORE_Kestrel__Certificates__Default__Password: password
+      ASPNETCORE_Kestrel__Certificates__Default__Path: ${CERT_NAME}
+      ASPNETCORE_Kestrel__Certificates__Default__Password: ${CERT_PASSWORD}
     depends_on:
       sqlserver:
         condition: service_healthy

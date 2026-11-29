@@ -3,6 +3,7 @@ using System.Data.Common;
 using System.Transactions;
 using AuthDAL.Models;
 using Auth.Contracts.RequestContracts;
+using Auth.Contracts;
 using Dapper;
 
 namespace AuthDAL.DataAccess;
@@ -157,8 +158,7 @@ public class DataProvider : IDataProvider
             Email = user.Email,
             UserName = user.Username,
             Password = user.Password,
-            AccountStatus = user.AccountStatus,
-            CreateDate = DateTimeOffset.Now,
+            AccountStatus = user.AccountStatus ?? AccountStatus.Active,
             UpdateUserId = 0,
             IsDeleted = false
         },
